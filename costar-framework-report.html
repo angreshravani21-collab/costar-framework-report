@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSTAR — The Cycle I Keep Coming Back To</title>
+<style>
+  :root{
+    --ink:#14162b;
+    --ink-2:#1c1f3d;
+    --ink-3:#242850;
+    --gold:#c9a227;
+    --copper:#b8632f;
+    --ivory:#f1ecdd;
+    --mute:#a9a6c4;
+    --hair: rgba(201,162,39,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(ellipse at top, #1a1d3a 0%, var(--ink) 55%);
+    color: var(--ivory);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--gold); color: var(--ink); }
+
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 28px 120px; }
+
+  .eyebrow{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align:center;
+    padding-top: 64px;
+  }
+
+  h1.title{
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    text-align:center;
+    margin: 10px 0 6px;
+    letter-spacing: -0.01em;
+  }
+  h1.title em{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--mute);
+  }
+
+  .subtitle{
+    text-align:center;
+    color: var(--mute);
+    font-size: 1.02rem;
+    max-width: 520px;
+    margin: 0 auto 56px;
+  }
+
+  /* ---- WHEEL ---- */
+  .stage{
+    display:flex;
+    justify-content:center;
+    margin: 20px 0 12px;
+  }
+  .wheel-frame{
+    position: relative;
+    width: 340px;
+    height: 340px;
+  }
+  .ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border: 1px solid var(--hair);
+    animation: spin 60s linear infinite;
+  }
+  .ring.inner{ inset: 34px; border-color: rgba(201,162,39,0.18); animation-duration: 40s; animation-direction: reverse; }
+
+  @keyframes spin{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+  @media (prefers-reduced-motion: reduce){ .ring{ animation: none; } }
+
+  .beat{
+    position:absolute;
+    top:50%; left:50%;
+    width: 62px; height:62px;
+    margin: -31px 0 0 -31px;
+    transform-origin: center;
+  }
+  .beat .dot{
+    width:100%; height:100%;
+    border-radius:50%;
+    background: var(--ink-2);
+    border: 1px solid var(--hair);
+    display:flex; align-items:center; justify-content:center;
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-weight:600;
+    font-size: 1.3rem;
+    color: var(--gold);
+    cursor: default;
+    transition: background .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  .beat:hover .dot{
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    transform: scale(1.12);
+  }
+  .beat.sam .dot{
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.15);
+  }
+
+  .center-mark{
+    position:absolute; top:50%; left:50%; transform: translate(-50%,-50%);
+    text-align:center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing:0.18em;
+    color: var(--mute);
+    text-transform:uppercase;
+    pointer-events:none;
+  }
+  .center-mark .word{
+    display:block;
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-weight:500;
+    font-size: 1.5rem;
+    color: var(--ivory);
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 4px;
+  }
+
+  #caption{
+    text-align:center;
+    min-height: 70px;
+    max-width: 460px;
+    margin: 28px auto 8px;
+    color: var(--mute);
+    font-size: 0.95rem;
+    transition: opacity .2s ease;
+  }
+  #caption b{ color: var(--ivory); font-weight:500; }
+  .hint{
+    text-align:center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: rgba(169,166,196,0.55);
+    letter-spacing: 0.08em;
+    margin-bottom: 64px;
+  }
+
+  /* ---- SECTIONS ---- */
+  .divider{
+    border:none;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--hair), transparent);
+    margin: 56px 0;
+  }
+
+  h2{
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: 1.7rem;
+    margin: 0 0 18px;
+  }
+  p{ color: var(--ivory); }
+  .lede{ color: var(--mute); font-size: 1.05rem; }
+
+  .cards{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  @media (max-width: 620px){ .cards{ grid-template-columns: 1fr; } }
+
+  .card{
+    background: var(--ink-2);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    padding: 20px 22px;
+  }
+  .card .tag{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .card h3{
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 6px 0 8px;
+  }
+  .card p{ color: var(--mute); font-size: 0.92rem; margin:0 0 10px;}
+  .card .frag{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: var(--ivory);
+    background: rgba(0,0,0,0.25);
+    border-left: 2px solid var(--copper);
+    padding: 8px 10px;
+    border-radius: 2px;
+  }
+
+  .example{
+    background: var(--ink-3);
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-top: 22px;
+  }
+  .example .label{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .example .line{ margin: 0 0 10px; font-size: 0.95rem; }
+  .example .k{ color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace; font-size: 0.85rem; }
+
+  .compare{
+    font-size: 0.95rem;
+    color: var(--mute);
+  }
+  .compare b{ color: var(--ivory); }
+
+  .close{
+    text-align:center;
+    margin-top: 64px;
+  }
+  .close .sig{
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+  .close .small{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: rgba(169,166,196,0.55);
+    letter-spacing: 0.08em;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">a report on one favourite, chosen from forty</div>
+  <h1 class="title">C.O.S.T.A.R<br><em>the frame that keeps its own beat</em></h1>
+  <p class="subtitle">Context · Objective · Style · Tone · Audience · Response — six beats in a closed loop, the way a taal returns to Sam.</p>
+
+  <div class="stage">
+    <div class="wheel-frame">
+      <div class="ring outer"></div>
+      <div class="ring inner"></div>
+      <div id="beats"></div>
+      <div class="center-mark">cycle<span class="word" id="centerWord">COSTAR</span></div>
+    </div>
+  </div>
+  <div id="caption">Hover a beat to hear what it does.</div>
+  <div class="hint">six beats · one cycle · always resolves back to Context</div>
+
+  <hr class="divider">
+
+  <h2>Why this one, out of forty</h2>
+  <p class="lede">Most acronym frameworks are shopping lists — collect a Role, an Action, a Context, done. COSTAR is the only one on that PDF that spends half its letters on the <b style="color:var(--ivory)">shape of the output</b> — Style, Tone, Response — with the same rigor it spends on the ask. It doesn't just tell the model what you want; it tells the model what "right" sounds like.</p>
+  <p class="lede">That's the part that clicked for me. In Kathak, a taal isn't just a beat count — it's Sam (the landing beat), Khali (the empty beat), Tali (the clap), Tihai (the three-times return). The structure carries meaning, not just rhythm. COSTAR does the same thing for a prompt: Context and Objective are the beats that set you up, Style/Tone/Audience are the beats that shape the middle, and Response is Sam — the beat everything resolves back to.</p>
+
+  <hr class="divider">
+
+  <h2>The six beats</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="tag">01 · CONTEXT</div>
+      <h3>Set the scene</h3>
+      <p>Background the model needs before it can even attempt the task — situation, stakes, what's already true.</p>
+      <div class="frag">"You're reviewing a batch of 20 CVEs flagged in a fintech client's Q3 pentest."</div>
+    </div>
+    <div class="card">
+      <div class="tag">02 · OBJECTIVE</div>
+      <h3>Name the job</h3>
+      <p>The single thing this output needs to accomplish — not a topic, a task.</p>
+      <div class="frag">"Produce a one-page severity briefing that prioritises remediation order."</div>
+    </div>
+    <div class="card">
+      <div class="tag">03 · STYLE</div>
+      <h3>Choose the register</h3>
+      <p>The structural voice — how it's built, not how it feels. Bullet brief? Narrative memo? Table?</p>
+      <div class="frag">"Structured like an executive brief, not a technical writeup."</div>
+    </div>
+    <div class="card">
+      <div class="tag">04 · TONE</div>
+      <h3>Choose the feeling</h3>
+      <p>The emotional register underneath the style — calm, urgent, warm, clinical.</p>
+      <div class="frag">"Calm and authoritative — no alarmism, this goes to non-technical leadership."</div>
+    </div>
+    <div class="card">
+      <div class="tag">05 · AUDIENCE</div>
+      <h3>Name who's reading</h3>
+      <p>Their background, what they already know, what they'll do with this next.</p>
+      <div class="frag">"Engineering leadership — no deep AppSec background, needs to greenlight budget."</div>
+    </div>
+    <div class="card">
+      <div class="tag">06 · RESPONSE</div>
+      <h3>Define the shape</h3>
+      <p>The literal output contract — format, length, what must be present.</p>
+      <div class="frag">"A 5-row table: CVE, CVSS, risk, one-line mitigation. Under 200 words total."</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Applied — a prompt I'd actually send</h2>
+  <p class="lede">Pulled straight from the kind of brief you'd get at Redkross:</p>
+  <div class="example">
+    <div class="label">Prompt, written in COSTAR</div>
+    <p class="line"><span class="k">CONTEXT →</span> You are supporting a Cyber Research Intern preparing a CVE analysis report (CVE-2026-4540 to 4559) for a client's security review.</p>
+    <p class="line"><span class="k">OBJECTIVE →</span> Draft the executive summary section that will sit at the top of the formal .docx report.</p>
+    <p class="line"><span class="k">STYLE →</span> Formal GRC report register — short paragraphs, no jargon left unexplained on first use.</p>
+    <p class="line"><span class="k">TONE →</span> Measured and factual. Present risk without dramatizing it.</p>
+    <p class="line"><span class="k">AUDIENCE →</span> Client stakeholders who approve remediation budget but aren't security engineers.</p>
+    <p class="line"><span class="k">RESPONSE →</span> 150 words max, three short paragraphs: scope, headline risk finding, recommended next step.</p>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Where it sits next to the others</h2>
+  <p class="compare"><b>RACE</b> is faster to write but says nothing about output shape — you often end up bolting a format instruction on afterward anyway. <b>CRISPE</b> asks for "Personality" and "Experiment," which is lovely for creative work but vague for anything you need to hand to a client. <b>COSTAR</b> earns its place because it's the smallest framework that still closes the loop from <i>why</i> (Context, Objective) through <i>how it should feel</i> (Style, Tone, Audience) to <i>what must land on the page</i> (Response) — which is exactly the distance between a research brief and a deliverable.</p>
+
+  <div class="close">
+    <div class="sig">Six beats. One cycle. Always resolves.</div>
+    <div class="small">COSTAR — CONTEXT · OBJECTIVE · STYLE · TONE · AUDIENCE · RESPONSE</div>
+  </div>
+
+</div>
+
+<script>
+  const beats = [
+    { letter:'C', word:'Context',   desc:'<b>Context</b> — the situation and stakes the model needs before it can even start.' },
+    { letter:'O', word:'Objective', desc:'<b>Objective</b> — the one job this output has to do.' },
+    { letter:'S', word:'Style',     desc:'<b>Style</b> — the structural voice: brief, memo, table, thread.' },
+    { letter:'T', word:'Tone',      desc:'<b>Tone</b> — the feeling underneath the style: calm, urgent, warm.' },
+    { letter:'A', word:'Audience',  desc:'<b>Audience</b> — who reads this, what they know, what they do next.' },
+    { letter:'R', word:'Response',  desc:'<b>Response</b> — the literal contract: format, length, required parts.' },
+  ];
+  const container = document.getElementById('beats');
+  const radius = 150;
+  beats.forEach((b, i) => {
+    const angle = (360 / beats.length) * i - 90;
+    const rad = angle * Math.PI / 180;
+    const x = radius * Math.cos(rad);
+    const y = radius * Math.sin(rad);
+    const el = document.createElement('div');
+    el.className = 'beat' + (i === 0 ? ' sam' : '');
+    el.style.transform = `translate(${x}px, ${y}px)`;
+    el.innerHTML = `<div class="dot">${b.letter}</div>`;
+    el.addEventListener('mouseenter', () => {
+      document.getElementById('caption').innerHTML = b.desc;
+      document.getElementById('centerWord').textContent = b.word;
+    });
+    el.addEventListener('mouseleave', () => {
+      document.getElementById('caption').innerHTML = 'Hover a beat to hear what it does.';
+      document.getElementById('centerWord').textContent = 'COSTAR';
+    });
+    container.appendChild(el);
+  });
+</script>
+</body>
+</html>
